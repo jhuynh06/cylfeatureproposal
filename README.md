@@ -72,6 +72,20 @@ Because the proxy has plaintext access to requests and responses, it enables:
 
 The proxy can run as a **cloud endpoint** (full visibility) or as a **local service on the customer's infrastructure** (metadata-only telemetry for stricter data residency requirements).
 
+Possible implementation details could be:
+- Request arrives at proxy API
+- extraction of prompt text, model, temperature, user ID, timestamp
+- Scan prompt with possible options
+    - spaCy NER for classifying real world objects in text
+    - Keyword matching
+    - Potential lightweight classifier
+    - Regex for things like secrets
+    - Prompt injection detection?
+- Forward to LLM provider
+- Stream response
+- Log everything
+- Send telemetry to Cylerian
+
 ### Layer 3 — Cloud API Integrations
 
 For organizations using managed AI services, Cylerian integrates directly with provider admin/billing APIs:
@@ -84,7 +98,7 @@ For organizations using managed AI services, Cylerian integrates directly with p
 This provides exact, provider-confirmed usage data without any traffic interception.
 
 ### Architecture Flow Diagram
-1[](architecture.svg)
+![](architecture.svg)
 ---
 
 ## Dashboard
